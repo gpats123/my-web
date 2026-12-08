@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სამუშაოს გარეგანი და შინაგანი მოტივაციის სკალა (WEIMS)</title>
+
+  <!-- Google Fonts: Noto Sans Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind custom configuration for the muted slate-teal academic palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#1F4E5F',
+              light: '#2E6F85',
+              soft: '#EBF3F6',
+              dark: '#163A47'
+            },
+            surface: '#F4F7F9'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography and smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans Georgian', sans-serif;
+    }
+
+    /* Custom radio pill styling for crisp active states */
+    .likert-radio:checked + .likert-label {
+      background-color: #1F4E5F;
+      color: #ffffff;
+      border-color: #1F4E5F;
+      box-shadow: 0 4px 10px -2px rgba(31, 78, 95, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .likert-radio:focus-visible + .likert-label {
+      outline: 2px solid #2E6F85;
+      outline-offset: 2px;
+    }
+
+    /* Smooth fade-in animation for results dashboard */
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInSlide 0.45s ease-out forwards;
+    }
+
+    /* Clean print / PDF styles */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+      #survey-section {
+        display: none !important;
+      }
+      #results-section {
+        display: block !important;
+        margin-top: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Progress Bar -->
+  <div id="sticky-progress" class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-primary text-white text-xs font-bold shrink-0">Q</span>
+        <span class="text-xs sm:text-sm font-semibold text-primary truncate">WEIMS ონლაინ კითხვარი</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="progress-text" class="text-xs sm:text-sm font-semibold text-slate-700">შევსებულია: 0 / 18</span>
+        <div class="w-24 sm:w-40 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-primary-light rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+    <!-- Header Card -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden print-card">
+      <div class="bg-gradient-to-r from-primary to-primary-light px-6 sm:px-8 py-7 text-white">
+        <div class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-medium tracking-wide mb-3">
+          ფსიქოდიაგნოსტიკური კითხვარი • SDT
+        </div>
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold leading-snug">
+          სამუშაოს გარეგანი და შინაგანი მოტივაციის სკალა (WEIMS)
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-teal-50/90 font-medium">
+          რატომ აკეთებთ თქვენს საქმეს?
+        </p>
+      </div>
+
+      <!-- Instruction Box -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="bg-primary-soft/70 border border-primary/15 rounded-xl p-4 sm:p-5">
+          <h2 class="text-sm font-bold text-primary mb-2 flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            ინსტრუქცია და შეფასების სკალა
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+            ქვემოთ მოცემული 7-ბალიანი სკალის გამოყენებით, გთხოვთ მიუთითოთ, რამდენად შეესაბამება თითოეული დებულება იმ მიზეზებს, რის გამოც ამჟამად ამ სამუშაოთი ხართ დაკავებული.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+            <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/80 text-center">
+              <span class="font-bold text-primary block">1</span>
+              <span class="text-slate-600">საერთოდ არ შეესაბამება</span>
+            </div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/80 text-center">
+              <span class="font-bold text-primary block">2–3</span>
+              <span class="text-slate-600">მცირედით შეესაბამება</span>
+            </div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/80 text-center">
+              <span class="font-bold text-primary block">4</span>
+              <span class="text-slate-600">საშუალოდ შეესაბამება</span>
+            </div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/80 text-center">
+              <span class="font-bold text-primary block">5–6</span>
+              <span class="text-slate-600">მნიშვნელოვნად შეესაბამება</span>
+            </div>
+            <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/80 text-center">
+              <span class="font-bold text-primary block">7</span>
+              <span class="text-slate-600">ზუსტად შეესაბამება</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Respondent Metadata -->
+        <div id="metadata-inputs" class="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
+          <div>
+            <label for="resp-name" class="block text-xs font-semibold text-slate-600 mb-1.5">
+              სახელი ან კოდი (არასავალდებულო)
+            </label>
+            <input
+              type="text"
+              id="resp-name"
+              placeholder="მაგ: ST-014 ან ანონიმური"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-light/40 focus:border-primary-light transition"
+            />
+          </div>
+          <div>
+            <label for="resp-dept" class="block text-xs font-semibold text-slate-600 mb-1.5">
+              დეპარტამენტი / ფაკულტეტი
+            </label>
+            <input
+              type="text"
+              id="resp-dept"
+              placeholder="მაგ: გამოყენებითი ფსიქოლოგია"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-light/40 focus:border-primary-light transition"
+            />
+          </div>
+          <div>
+            <label for="resp-role" class="block text-xs font-semibold text-slate-600 mb-1.5">
+              პოზიცია / სტატუსი
+            </label>
+            <input
+              type="text"
+              id="resp-role"
+              placeholder="მაგ: სტუდენტი / მენეჯერი"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-light/40 focus:border-primary-light transition"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Validation Error Banner (hidden by default; replaces alert()) -->
+    <div id="validation-banner" class="hidden no-print bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 flex items-start gap-3 shadow-sm" role="alert">
+      <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div class="text-sm">
+        <p class="font-bold">გთხოვთ შეავსოთ ყველა დებულება</p>
+        <p id="validation-details" class="text-red-700 mt-0.5"></p>
+      </div>
+    </div>
+
+    <!-- Survey Form Section -->
+    <section id="survey-section">
+      <form id="weims-form" novalidate class="space-y-4">
+        <!-- 18 question cards will be dynamically rendered here -->
+        <div id="questions-container" class="space-y-4"></div>
+
+        <!-- Submit Button Area -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+          <p class="text-xs sm:text-sm text-slate-600 text-center sm:text-left">
+            შედეგების სანახავად და ჩამოსატვირთად დააჭირეთ ღილაკს „შედეგების გამოთვლა“.
+          </p>
+          <button
+            type="submit"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark active:scale-[0.99] text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-md shadow-primary/20 transition cursor-pointer"
+          >
+            <span>შედეგების გამოთვლა</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Results Dashboard Section (hidden until calculated) -->
+    <section id="results-section" class="hidden space-y-6 animate-fade-in">
+
+      <!-- Respondent Summary Bar (visible on screen & print) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-primary">გამოკითხვის შედეგები (WEIMS)</h2>
+            <p id="result-meta-summary" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
+          </div>
+          <span id="profile-badge" class="inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border"></span>
+        </div>
+
+        <!-- 3 Composite KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- W-SDI Card -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">W-SDI ინდექსი</span>
+                <span class="text-[11px] text-slate-400 font-medium">დიაპაზონი: -36 … +36</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">სამუშაო თვითდეტერმინაციის ინდექსი</p>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="kpi-wsdi" class="text-3xl font-bold text-primary">0.00</span>
+            </div>
+          </div>
+
+          <!-- W-SDM Card -->
+          <div class="rounded-xl border border-emerald-200/70 bg-emerald-50/50 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">W-SDM</span>
+                <span class="text-[11px] text-emerald-600/80 font-medium">დიაპაზონი: 3 … 21</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">თვითდეტერმინირებული მოტივაცია (IM + INTEG + IDEN)</p>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="kpi-wsdm" class="text-3xl font-bold text-emerald-800">0.00</span>
+              <span class="text-xs text-emerald-700/80 font-medium">/ 21.00</span>
+            </div>
+          </div>
+
+          <!-- W-NSDM Card -->
+          <div class="rounded-xl border border-amber-200/80 bg-amber-50/50 p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800">W-NSDM</span>
+                <span class="text-[11px] text-amber-700/80 font-medium">დიაპაზონი: 3 … 21</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">არათვითდეტერმინირებული მოტივაცია (INTRO + EXT + AMO)</p>
+            </div>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span id="kpi-wnsdm" class="text-3xl font-bold text-amber-900">0.00</span>
+              <span class="text-xs text-amber-800/80 font-medium">/ 21.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Interpretation Note -->
+        <div id="profile-interpretation" class="mt-5 rounded-xl bg-primary-soft/60 border border-primary/15 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+      </div>
+
+      <!-- 6 Subscales Interactive Bar Chart Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-primary">მოტივაციის კონტინუუმი — 6 სუბსკალის პროფილი</h3>
+            <p class="text-xs text-slate-500 mt-0.5">თითოეული სუბსკალის საშუალო ქულა (1.00-დან 7.00-მდე)</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-primary-light inline-block"></span>
+              თვითდეტერმინირებული
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span>
+              არათვითდეტერმინირებული
+            </span>
+          </div>
+        </div>
+
+        <!-- Scale Axis Labels (Desktop) -->
+        <div class="hidden sm:flex justify-between text-[11px] text-slate-400 font-medium pl-[34%] pr-14 mb-2 select-none">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+        </div>
+
+        <!-- Bars Container -->
+        <div id="subscales-chart" class="space-y-5"></div>
+      </div>
+
+      <!-- Action Buttons Card -->
+      <div class="no-print bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <button
+            type="button"
+            id="btn-download-csv"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            CSV ჩამოტვირთვა (Excel-ისთვის)
+          </button>
+
+          <button
+            type="button"
+            id="btn-print"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-primary-soft hover:bg-primary/15 text-primary font-semibold text-sm px-5 py-3 rounded-xl border border-primary/20 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            შედეგის დაბეჭდვა / PDF
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="btn-reset"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm px-5 py-3 rounded-xl border border-slate-300 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          თავიდან შევსება
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification (for CSV download / reset feedback) -->
+  <div
+    id="toast"
+    class="no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Academic Footer with APA 7 Attribution -->
+  <footer class="mt-10 bg-white border-t border-slate-200 py-6 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-xs text-slate-500 leading-relaxed space-y-1">
+      <p class="font-semibold text-slate-700">წყარო (APA 7):</p>
+      <p>
+        Tremblay, M. A., Blanchard, C. M., Taylor, S., Pelletier, L. G., &amp; Villeneuve, M. (2009). Work Extrinsic and Intrinsic Motivation Scale: Its value for organizational psychology research. <em class="italic">Canadian Journal of Behavioural Science</em>, <em class="italic">41</em>(4), 213–226.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. WEIMS 18 Items Definition (Georgian Adaptation)
+      // =========================================================================
+      const WEIMS_QUESTIONS = [
+        { id: 1,  text: 'იმიტომ, რომ ეს არის ის სამუშაო, რომელიც გარკვეული ცხოვრების წესის მისაღწევად ავირჩიე.' },
+        { id: 2,  text: 'იმ შემოსავლის გამო, რომელსაც ის მაძლევს.' },
+        { id: 3,  text: 'მე თვითონაც ვუსვამ საკუთარ თავს ამ კითხვას; როგორც ჩანს, ვერ ვუმკლავდები ამ სამუშაოსთან დაკავშირებულ მნიშვნელოვან ამოცანებს.' },
+        { id: 4,  text: 'იმიტომ, რომ ახალი რაღაცების სწავლა დიდ სიამოვნებას მანიჭებს.' },
+        { id: 5,  text: 'იმიტომ, რომ ეს ჩემი პიროვნების ფუნდამენტურ ნაწილად იქცა.' },
+        { id: 6,  text: 'იმიტომ, რომ მინდა ამ სამსახურში წარმატებას მივაღწიო, წინააღმდეგ შემთხვევაში საკუთარი თავის ძალიან შემრცხვებოდა.' },
+        { id: 7,  text: 'იმიტომ, რომ ეს სამუშაო ჩემი კარიერული მიზნების მისაღწევად ავირჩიე.' },
+        { id: 8,  text: 'იმ კმაყოფილების გამო, რომელსაც საინტერესო გამოწვევებთან გამკლავებისას განვიცდი.' },
+        { id: 9,  text: 'იმიტომ, რომ ის ფულის გამომუშავების საშუალებას მაძლევს.' },
+        { id: 10, text: 'იმიტომ, რომ ეს იმ ცხოვრების გზის ნაწილია, რომელიც მე თვითონ ავირჩიე.' },
+        { id: 11, text: 'იმიტომ, რომ მინდა ამ საქმეში ძალიან კარგი ვიყო, თორემ ძალიან იმედგაცრუებული დავრჩები.' },
+        { id: 12, text: 'არ ვიცი რატომ, ჩვენ არარეალურ სამუშაო პირობებს გვიქმნიან.' },
+        { id: 13, text: 'იმიტომ, რომ მინდა ცხოვრებაში „გამარჯვებული“ ვიყო.' },
+        { id: 14, text: 'იმიტომ, რომ ეს არის ის სამუშაო, რომელიც გარკვეული მნიშვნელოვანი მიზნების მისაღწევად ავირჩიე.' },
+        { id: 15, text: 'იმ კმაყოფილების გამო, რომელსაც რთული დავალებების წარმატებით შესრულებისას განვიცდი.' },
+        { id: 16, text: 'იმიტომ, რომ ასეთი სამუშაო უსაფრთხოებისა და სტაბილურობის განცდას მაძლევს.' },
+        { id: 17, text: 'არ ვიცი, ჩვენგან ზედმეტად ბევრს მოელიან.' },
+        { id: 18, text: 'იმიტომ, რომ ეს სამუშაო ჩემი ცხოვრების ნაწილია.' }
+      ];
+
+      // =========================================================================
+      // 2. Subscale Metadata & Scoring Keys (Tremblay et al., 2009)
+      // =========================================================================
+      const SUBSCALE_META = [
+        {
+          key: 'IM',
+          name: 'შინაგანი მოტივაცია (IM)',
+          items: [4, 8, 15],
+          weight: 3,
+          category: 'self',
+          barColor: 'bg-primary',
+          desc: 'საქმიანობაში ჩართულობა თავად პროცესით მიღებული ინტერესის, სწავლისა და სიამოვნების გამო.'
+        },
+        {
+          key: 'INTEG',
+          name: 'ინტეგრირებული რეგულაცია (INTEG)',
+          items: [5, 10, 18],
+          weight: 2,
+          category: 'self',
+          barColor: 'bg-primary-light',
+          desc: 'სამუშაო სრულად შეესაბამება პიროვნულ ღირებულებებსა და იდენტობას — ის ცხოვრების ნაწილია.'
+        },
+        {
+          key: 'IDEN',
+          name: 'იდენტიფიცირებული რეგულაცია (IDEN)',
+          items: [1, 7, 14],
+          weight: 1,
+          category: 'self',
+          barColor: 'bg-teal-600',
+          desc: 'სამუშაოს გაცნობიერებული არჩევანი პირადი მიზნების, კარიერული გეგმებისა და ღირებულებების გამო.'
+        },
+        {
+          key: 'INTRO',
+          name: 'ინტროიცირებული რეგულაცია (INTRO)',
+          items: [6, 11, 13],
+          weight: -1,
+          category: 'non-self',
+          barColor: 'bg-amber-500',
+          desc: 'შინაგანი ზეწოლით მართული ქცევა — თვითშეფასების შენარჩუნების, სირცხვილის ან იმედგაცრუების თავიდან აცილების მიზნით.'
+        },
+        {
+          key: 'EXT',
+          name: 'გარეგანი რეგულაცია (EXT)',
+          items: [2, 9, 16],
+          weight: -2,
+          category: 'non-self',
+          barColor: 'bg-orange-500',
+          desc: 'საქმიანობა უპირატესად გარეგანი ჯილდოებისთვის: შემოსავალი, ფინანსური სარგებელი ან სტაბილურობა.'
+        },
+        {
+          key: 'AMO',
+          name: 'ამოტივაცია (AMO)',
+          items: [3, 12, 17],
+          weight: -3,
+          category: 'non-self',
+          barColor: 'bg-rose-500',
+          desc: 'მოტივაციისა და კონტროლის განცდის ნაკლებობა — ბუნდოვანება იმის შესახებ, თუ რატომ ასრულებთ ამ სამუშაოს.'
+        }
+      ];
+
+      // Store last computed result for CSV export
+      let latestResultPayload = null;
+
+      // DOM References
+      const questionsContainer = document.getElementById('questions-container');
+      const form = document.getElementById('weims-form');
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+      const validationBanner = document.getElementById('validation-banner');
+      const validationDetails = document.getElementById('validation-details');
+      const resultsSection = document.getElementById('results-section');
+      const toastEl = document.getElementById('toast');
+
+      // =========================================================================
+      // 3. Render 18 Interactive Question Cards
+      // =========================================================================
+      function renderQuestions() {
+        const fragment = document.createDocumentFragment();
+
+        WEIMS_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.id = `question-card-${q.id}`;
+          card.className = 'bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 transition-all duration-200';
+
+          // Build 1-7 radio pills
+          let radiosHtml = '';
+          for (let val = 1; val <= 7; val++) {
+            const inputId = `q${q.id}_v${val}`;
+            radiosHtml += `
+              <div class="flex-1 min-w-[38px] max-w-[56px]">
+                <input
+                  type="radio"
+                  name="q${q.id}"
+                  id="${inputId}"
+                  value="${val}"
+                  class="sr-only likert-radio"
+                />
+                <label
+                  for="${inputId}"
+                  class="likert-label flex items-center justify-center w-full h-11 sm:h-11 rounded-xl border border-slate-300 bg-slate-50/70 hover:bg-primary-soft hover:border-primary-light text-sm font-semibold text-slate-700 cursor-pointer select-none transition-all duration-150"
+                >
+                  ${val}
+                </label>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-start gap-3 mb-4">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-primary-soft text-primary text-xs font-bold shrink-0 mt-0.5">
+                ${q.id}
+              </span>
+              <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+                ${q.text}
+              </p>
+            </div>
+            <div class="sm:pl-10">
+              <div class="flex items-center justify-between gap-1.5 sm:gap-2.5" role="radiogroup" aria-label="დებულება ${q.id}">
+                ${radiosHtml}
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400 mt-2 px-0.5 select-none">
+                <span>საერთოდ არა</span>
+                <span class="hidden sm:inline">საშუალოდ</span>
+                <span>ზუსტად შეესაბამება</span>
+              </div>
+            </div>
+          `;
+
+          fragment.appendChild(card);
+        });
+
+        questionsContainer.innerHTML = '';
+        questionsContainer.appendChild(fragment);
+      }
+
+      // =========================================================================
+      // 4. Progress Tracking & Highlight Clearing
+      // =========================================================================
+      function updateProgress() {
+        let answeredCount = 0;
+
+        WEIMS_QUESTIONS.forEach((q) => {
+          const checked = form.querySelector(`input[name="q${q.id}"]:checked`);
+          const card = document.getElementById(`question-card-${q.id}`);
+          if (checked) {
+            answeredCount++;
+            // Clear validation error styling as soon as the user answers
+            card.classList.remove('border-red-400', 'ring-2', 'ring-red-200', 'bg-red-50/30');
+            card.classList.add('border-slate-200/80', 'bg-white');
+          }
+        });
+
+        const pct = Math.round((answeredCount / WEIMS_QUESTIONS.length) * 100);
+        progressText.textContent = `შევსებულია: ${answeredCount} / ${WEIMS_QUESTIONS.length}`;
+        progressBar.style.width = `${pct}%`;
+
+        if (answeredCount === WEIMS_QUESTIONS.length) {
+          validationBanner.classList.add('hidden');
+        }
+      }
+
+      // =========================================================================
+      // 5. Scoring Engine (Exact Tremblay et al., 2009 Formulas)
+      // =========================================================================
+      function calculateWEIMS(answers) {
+        // Helper to compute arithmetic mean of given item IDs
+        const mean = (itemIds) => {
+          const sum = itemIds.reduce((acc, id) => acc + answers[id], 0);
+          return sum / itemIds.length;
+        };
+
+        const subscales = {
+          IM:    mean([4, 8, 15]),
+          INTEG: mean([5, 10, 18]),
+          IDEN:  mean([1, 7, 14]),
+          INTRO: mean([6, 11, 13]),
+          EXT:   mean([2, 9, 16]),
+          AMO:   mean([3, 12, 17])
+        };
+
+        // W-SDI = (+3*IM) + (+2*INTEG) + (+1*IDEN) + (-1*INTRO) + (-2*EXT) + (-3*AMO)
+        const wsdi =
+          (3 * subscales.IM) +
+          (2 * subscales.INTEG) +
+          (1 * subscales.IDEN) +
+          (-1 * subscales.INTRO) +
+          (-2 * subscales.EXT) +
+          (-3 * subscales.AMO);
+
+        // W-SDM = IM + INTEG + IDEN (range 3 to 21)
+        const wsdm = subscales.IM + subscales.INTEG + subscales.IDEN;
+
+        // W-NSDM = INTRO + EXT + AMO (range 3 to 21)
+        const wnsdm = subscales.INTRO + subscales.EXT + subscales.AMO;
+
+        // Determine Profile Category (handle floating point near zero cleanly)
+        const roundedWsdi = Math.round(wsdi * 100) / 100;
+        let profile = 'ნეიტრალური პროფილი';
+        let profileType = 'neutral';
+        let interpretation =
+          'თქვენი სამუშაო თვითდეტერმინაციის ინდექსი ნეიტრალურია (0.00), რაც ნიშნავს, რომ თვითდეტერმინირებული და არათვითდეტერმინირებული მოტივატორები ერთმანეთს აბალანსებს.';
+
+        if (roundedWsdi > 0) {
+          profile = 'თვითდეტერმინირებული პროფილი';
+          profileType = 'positive';
+          interpretation =
+            'დადებითი W-SDI მიუთითებს თვითდეტერმინირებულ მოტივაციურ პროფილზე: თქვენი სამუშაო ჩართულობა უპირატესად ეფუძნება ინტერესს, პირად ღირებულებებსა და გაცნობიერებულ არჩევანს, რაც SDT-ის კვლევების მიხედვით დადებითად უკავშირდება სამუშაო კმაყოფილებასა და ფსიქოლოგიურ კეთილდღეობას.';
+        } else if (roundedWsdi < 0) {
+          profile = 'არათვითდეტერმინირებული პროფილი';
+          profileType = 'negative';
+          interpretation =
+            'უარყოფითი W-SDI მიუთითებს არათვითდეტერმინირებულ მოტივაციურ პროფილზე: ამ ეტაპზე სამუშაო ჩართულობაში სჭარბობს გარეგანი სტიმულები, შინაგანი ზეწოლა ან ამოტივაცია, რაც ხშირად ასოცირდება მაღალ სამუშაო დაძაბულობასთან და დაბალ ავტონომიასთან.';
+        }
+
+        return {
+          subscales,
+          wsdi,
+          wsdm,
+          wnsdm,
+          profile,
+          profileType,
+          interpretation
+        };
+      }
+
+      // =========================================================================
+      // 6. Render Results Dashboard
+      // =========================================================================
+      function renderResults(payload) {
+        const { metadata, results } = payload;
+
+        // Metadata summary text
+        const metaParts = [];
+        if (metadata.name) metaParts.push(`რესპონდენტი: ${metadata.name}`);
+        if (metadata.department) metaParts.push(`დეპარტამენტი/ფაკულტეტი: ${metadata.department}`);
+        if (metadata.role) metaParts.push(`პოზიცია/სტატუსი: ${metadata.role}`);
+        metaParts.push(`თარიღი: ${metadata.dateFormatted}`);
+        document.getElementById('result-meta-summary').textContent = metaParts.join(' • ');
+
+        // KPI values
+        const wsdiFormatted = results.wsdi > 0 ? `+${results.wsdi.toFixed(2)}` : results.wsdi.toFixed(2);
+        document.getElementById('kpi-wsdi').textContent = wsdiFormatted;
+        document.getElementById('kpi-wsdm').textContent = results.wsdm.toFixed(2);
+        document.getElementById('kpi-wnsdm').textContent = results.wnsdm.toFixed(2);
+
+        // Color-coded profile badge
+        const badge = document.getElementById('profile-badge');
+        badge.textContent = results.profile;
+        badge.className = 'inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border';
+        if (results.profileType === 'positive') {
+          badge.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+        } else if (results.profileType === 'negative') {
+          badge.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+        } else {
+          badge.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-300');
+        }
+
+        // Interpretation note
+        document.getElementById('profile-interpretation').textContent = results.interpretation;
+
+        // Render 6 Subscale Bars
+        const chartContainer = document.getElementById('subscales-chart');
+        chartContainer.innerHTML = '';
+
+        SUBSCALE_META.forEach((sub) => {
+          const val = results.subscales[sub.key];
+          // Map 1..7 onto 0..100% (or direct val/7 * 100% for clear visual proportion)
+          const widthPct = Math.max(4, Math.min(100, (val / 7) * 100));
+
+          const row = document.createElement('div');
+          row.className = 'group';
+          row.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <div class="sm:w-[34%] shrink-0">
+                <div class="flex items-center justify-between sm:block">
+                  <span class="text-xs sm:text-sm font-bold text-slate-800">${sub.name}</span>
+                  <span class="sm:hidden text-sm font-bold text-primary">${val.toFixed(2)} / 7</span>
+                </div>
+              </div>
+              <div class="flex-grow flex items-center gap-3">
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                  <div
+                    class="h-full ${sub.barColor} rounded-full transition-all duration-700 ease-out"
+                    style="width: ${widthPct.toFixed(1)}%;"
+                  ></div>
+                </div>
+                <span class="hidden sm:inline-block w-12 text-right text-sm font-bold text-slate-800 shrink-0">
+                  ${val.toFixed(2)}
+                </span>
+              </div>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-1 sm:pl-[calc(34%+1rem)] leading-relaxed">
+              ${sub.desc}
+            </p>
+          `;
+          chartContainer.appendChild(row);
+        });
+
+        // Show dashboard and scroll smoothly into view
+        resultsSection.classList.remove('hidden');
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // =========================================================================
+      // 7. Backend Integration Hook (Ready for REST API / Database)
+      // =========================================================================
+      /**
+       * Optional async function to persist survey responses to your own backend
+       * (e.g., Node.js/Express, PHP, Python FastAPI, Supabase, or Google Apps Script).
+       *
+       * @param {Object} payload - Structured survey response containing metadata, Q1-Q18, and scores.
+       */
+      async function sendToBackend(payload) {
+        // Set your REST API endpoint URL here when ready to collect responses on a server:
+        const API_ENDPOINT = ''; // e.g., 'https://yourdomain.ge/api/weims-responses'
+
+        if (!API_ENDPOINT) {
+          // No endpoint configured yet; skip network call silently in client-only mode.
+          return { skipped: true };
+        }
+
+        try {
+          const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`Server responded with status ${response.status}`);
+          }
+
+          const data = await response.json();
+          return data;
+        } catch (error) {
+          console.error('WEIMS backend submission error:', error);
+          showToast('შედეგები გამოითვალა, თუმცა სერვერზე გაგზავნა ვერ მოხერხდა.');
+          return { error: true };
+        }
+      }
+
+      // =========================================================================
+      // 8. CSV Export with UTF-8 BOM (Excel-Compatible Georgian Characters)
+      // =========================================================================
+      function escapeCsvCell(value) {
+        const str = value === null || value === undefined ? '' : String(value);
+        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+          return `"${str.replace(/"/g, '""')}"`;
+        }
+        return str;
+      }
+
+      function downloadCSV() {
+        if (!latestResultPayload) return;
+
+        const { metadata, answers, results } = latestResultPayload;
+
+        const headers = [
+          'თარიღი',
+          'სახელი / კოდი',
+          'დეპარტამენტი / ფაკულტეტი',
+          'პოზიცია / სტატუსი',
+          ...WEIMS_QUESTIONS.map((q) => `Q${q.id}`),
+          'IM (შინაგანი)',
+          'INTEG (ინტეგრირებული)',
+          'IDEN (იდენტიფიცირებული)',
+          'INTRO (ინტროიცირებული)',
+          'EXT (გარეგანი)',
+          'AMO (ამოტივაცია)',
+          'W-SDI',
+          'W-SDM',
+          'W-NSDM',
+          'მოტივაციური პროფილი'
+        ];
+
+        const row = [
+          metadata.dateFormatted,
+          metadata.name || 'ანონიმური',
+          metadata.department || '-',
+          metadata.role || '-',
+          ...WEIMS_QUESTIONS.map((q) => answers[q.id]),
+          results.subscales.IM.toFixed(2),
+          results.subscales.INTEG.toFixed(2),
+          results.subscales.IDEN.toFixed(2),
+          results.subscales.INTRO.toFixed(2),
+          results.subscales.EXT.toFixed(2),
+          results.subscales.AMO.toFixed(2),
+          results.wsdi.toFixed(2),
+          results.wsdm.toFixed(2),
+          results.wnsdm.toFixed(2),
+          results.profile
+        ];
+
+        // Prepend UTF-8 BOM (\uFEFF) so Microsoft Excel renders Georgian letters properly
+        const csvContent =
+          '\uFEFF' +
+          headers.map(escapeCsvCell).join(',') +
+          '\r\n' +
+          row.map(escapeCsvCell).join(',');
+
+        try {
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const safeCode = (metadata.name || 'respondent').replace(/[^a-zA-Z0-9ა-ჰ_-]/g, '_');
+          const dateSlug = new Date().toISOString().slice(0, 10);
+
+          link.setAttribute('href', url);
+          link.setAttribute('download', `WEIMS_${safeCode}_${dateSlug}.csv`);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast('CSV ფაილი წარმატებით ჩამოიტვირთა.');
+        } catch (err) {
+          console.error('CSV export failed:', err);
+          showToast('CSV ფაილის ჩამოტვირთვისას დაფიქსირდა შეცდომა.');
+        }
+      }
+
+      // =========================================================================
+      // 9. Toast Helper (Non-blocking UI feedback)
+      // =========================================================================
+      let toastTimeout = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 3200);
+      }
+
+      // =========================================================================
+      // 10. Form Submission, Validation & Reset Handlers
+      // =========================================================================
+      form.addEventListener('change', (e) => {
+        if (e.target && e.target.type === 'radio') {
+          updateProgress();
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const answers = {};
+        const unansweredIds = [];
+
+        WEIMS_QUESTIONS.forEach((q) => {
+          const checked = form.querySelector(`input[name="q${q.id}"]:checked`);
+          const card = document.getElementById(`question-card-${q.id}`);
+
+          if (checked) {
+            answers[q.id] = parseInt(checked.value, 10);
+            card.classList.remove('border-red-400', 'ring-2', 'ring-red-200', 'bg-red-50/30');
+            card.classList.add('border-slate-200/80', 'bg-white');
+          } else {
+            unansweredIds.push(q.id);
+            card.classList.remove('border-slate-200/80', 'bg-white');
+            card.classList.add('border-red-400', 'ring-2', 'ring-red-200', 'bg-red-50/30');
+          }
+        });
+
+        // If any items are missed, show inline banner & smoothly scroll to first unanswered card
+        if (unansweredIds.length > 0) {
+          validationDetails.textContent = `გამოტოვებულია ${unansweredIds.length} დებულება (№ ${unansweredIds.join(', ')}).`;
+          validationBanner.classList.remove('hidden');
+
+          const firstMissedCard = document.getElementById(`question-card-${unansweredIds[0]}`);
+          if (firstMissedCard) {
+            const yOffset = -84; // Offset for sticky progress bar
+            const y = firstMissedCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        validationBanner.classList.add('hidden');
+
+        // Collect optional metadata
+        const now = new Date();
+        const metadata = {
+          name: document.getElementById('resp-name').value.trim(),
+          department: document.getElementById('resp-dept').value.trim(),
+          role: document.getElementById('resp-role').value.trim(),
+          timestampISO: now.toISOString(),
+          dateFormatted: now.toLocaleString('ka-GE', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          })
+        };
+
+        // Compute scores
+        const results = calculateWEIMS(answers);
+
+        latestResultPayload = {
+          scale: 'WEIMS',
+          metadata,
+          answers,
+          results
+        };
+
+        // Render Results Dashboard
+        renderResults(latestResultPayload);
+
+        // Optional server persistence hook
+        await sendToBackend(latestResultPayload);
+      });
+
+      // Action buttons
+      document.getElementById('btn-download-csv').addEventListener('click', downloadCSV);
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        form.reset();
+        document.getElementById('resp-name').value = '';
+        document.getElementById('resp-dept').value = '';
+        document.getElementById('resp-role').value = '';
+        latestResultPayload = null;
+
+        // Reset card highlights & hide results
+        WEIMS_QUESTIONS.forEach((q) => {
+          const card = document.getElementById(`question-card-${q.id}`);
+          card.classList.remove('border-red-400', 'ring-2', 'ring-red-200', 'bg-red-50/30');
+          card.classList.add('border-slate-200/80', 'bg-white');
+        });
+        validationBanner.classList.add('hidden');
+        resultsSection.classList.add('hidden');
+        updateProgress();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('კითხვარი გასუფთავდა.');
+      });
+
+      // Initialize UI on load
+      renderQuestions();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
